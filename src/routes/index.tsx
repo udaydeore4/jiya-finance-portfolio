@@ -730,7 +730,7 @@ const TECH_SKILLS: { name: string; icon: React.ElementType; sub?: string[] }[] =
   { name: "Reconciliation", icon: ShieldCheck, sub: ["Bank Recon", "Nostro / Vostro", "Break Analysis"] },
   { name: "Equity Capital Markets", icon: LineChart, sub: ["IPO", "FPO", "Rights Issue"] },
   { name: "Debt Capital Markets", icon: Landmark, sub: ["Bonds", "Debentures", "Fixed Income"] },
-  { name: "Fund Accounting", icon: Calculator, sub: ["NAV", "Expense Ratios"] },
+  { name: "Fund Accounting", icon: Calculator, sub: ["Waterfall Distribution"] },
   { name: "Book Building Process", icon: TrendingUp, sub: ["Price Discovery", "Order Book"] },
   { name: "Financial Reporting", icon: BarChart3, sub: ["P&L", "Balance Sheet", "MIS"] },
 ];
@@ -874,7 +874,7 @@ function Contact() {
             <div className="relative">
               <div className="mb-10 text-center">
                 <p className="mx-auto max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
-                  Available for internships and full-time opportunities in Investment Banking
+                  Available for full-time opportunities in Investment Banking
                   Operations, Capital Markets, and Financial Analysis. Kindly reach out via email
                   or LinkedIn for professional inquiries.
                 </p>
