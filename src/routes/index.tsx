@@ -69,20 +69,18 @@ function Section({
 
 }
 
-function Reveal({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+function Reveal({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+}) {
   return (
-    <motion.div
-      ref={ref}
-      variants={fadeUp}
-      initial="hidden"
-      animate={inView ? "show" : "hidden"}
-      transition={{ delay }}
-      className={className}
-    >
+    <div className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -531,10 +529,6 @@ function About() {
                 {interests.map((it, i) => (
                   <motion.li
                     key={it}
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.05 }}
                     className="flex items-center gap-3 text-sm text-white/90"
                   >
                     <span className="h-1.5 w-1.5 rounded-full bg-gold" />
@@ -606,9 +600,6 @@ function Education() {
                 }`}
               >
                 <motion.span
-                  whileInView={{ scale: [0, 1.3, 1] }}
-                  transition={{ duration: 0.5 }}
-                  viewport={{ once: true }}
                   className="absolute left-4 top-6 grid h-3 w-3 -translate-x-1/2 place-items-center rounded-full bg-gold shadow-[0_0_0_6px_rgba(212,175,55,0.15)] md:left-1/2"
                 />
                 <div
@@ -691,10 +682,6 @@ function Experience() {
             {responsibilities.map((r, i) => (
               <motion.li
                 key={r}
-                initial={{ opacity: 0, x: -12 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
                 className="flex items-start gap-3 text-sm text-white/85"
               >
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
@@ -901,10 +888,6 @@ function Contact() {
                   <motion.a
                     key={c.label}
                     href={c.href}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.08 }}
                     whileHover={{ y: -3 }}
                     className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-gold/40 hover:bg-white/[0.06]"
                   >
